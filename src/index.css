@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #141414;
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+/* Netflix-like button styles */
+.netflix-btn {
+  @apply px-6 py-2 rounded font-semibold transition-all duration-300 flex items-center gap-2;
+}
+
+.netflix-btn-primary {
+  @apply netflix-btn bg-white text-black hover:bg-opacity-75;
+}
+
+.netflix-btn-secondary {
+  @apply netflix-btn bg-gray-700 text-white hover:bg-gray-600;
+}
+
+/* Movie card styles */
+.movie-card {
+  @apply relative rounded-lg overflow-hidden cursor-pointer transition-all duration-300;
+}
+
+.movie-card:hover {
+  @apply scale-105 shadow-2xl;
+}
+
+.movie-card-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 transition-opacity duration-300;
+}
+
+.movie-card:hover .movie-card-overlay {
+  @apply opacity-100;
+}
+
+/* Carousel scrolling */
+.carousel {
+  @apply flex gap-2 overflow-x-scroll pb-4 scroll-smooth;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel::-webkit-scrollbar {
+  height: 4px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-gray-800 rounded animate-pulse;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black bg-opacity-75 z-40 flex items-center justify-center;
+}
+
+/* Glassmorphism effect */
+.glass {
+  @apply bg-white bg-opacity-10 backdrop-blur-xl border border-white border-opacity-20 rounded-lg;
+}
+
+/* Hero banner overlay */
+.hero-overlay {
+  @apply absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent;
+}
