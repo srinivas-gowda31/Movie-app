@@ -8,7 +8,7 @@ import './index.css';
 
 function App() {
   // Featured movie for hero banner
-  const { movies: trendingMovies, loading: trendingLoading } = useMovies(
+  const { movies: trendingMovies, loading: trendingLoading, error: trendingError } = useMovies(
     movieService.getTrending
   );
 
@@ -60,7 +60,7 @@ function App() {
 
       {/* Hero Banner */}
       <section id="home">
-        <HeroBanner movie={featuredMovie} loading={trendingLoading} />
+        <HeroBanner movie={featuredMovie} loading={trendingLoading} error={trendingError} />
       </section>
 
       {/* Main Content */}

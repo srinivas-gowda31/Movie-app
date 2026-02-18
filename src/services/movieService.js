@@ -3,12 +3,36 @@ import axios from 'axios';
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const BASE_URL = import.meta.env.VITE_TMDB_BASE_URL;
 
+// Validate API configuration
+if (!API_KEY) {
+  console.error('VITE_TMDB_API_KEY is not set. Please add it to .env file');
+}
+
+if (!BASE_URL) {
+  console.error('VITE_TMDB_BASE_URL is not set. Please add it to .env file');
+}
+
 const tmdbAPI = axios.create({
   baseURL: BASE_URL,
   params: {
     api_key: API_KEY,
   },
+  timeout: 10000, // 10 second timeout
 });
+
+// Add response interceptor for error logging
+tmdbAPI.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error('TMDB API Error:', {
+      status: error.response?.status,
+      statusText: error.response?.statusText,
+      message: error.message,
+      url: error.config?.url,
+    });
+    return Promise.reject(error);
+  }
+);
 
 export const movieService = {
   // Fetch trending movies

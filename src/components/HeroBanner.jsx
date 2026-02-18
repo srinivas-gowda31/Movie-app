@@ -4,13 +4,28 @@ import { motion } from 'framer-motion';
 import { getBackdropUrl, getTrailerUrl, truncateText } from '../utils/constants';
 import MovieModal from './MovieModal';
 
-const HeroBanner = ({ movie, loading }) => {
+const HeroBanner = ({ movie, loading, error }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  if (error) {
+    return (
+      <div className="relative w-full h-screen bg-gradient-to-b from-netflix-gray to-netflix-black flex items-center justify-center pt-16">
+        <div className="text-center max-w-md">
+          <div className="text-red-500 text-lg font-bold mb-2">⚠️ Error Loading Movie</div>
+          <p className="text-gray-400 text-sm">{error}</p>
+          <p className="text-gray-500 text-xs mt-2">Please refresh the page or check your connection</p>
+        </div>
+      </div>
+    );
+  }
 
   if (loading || !movie) {
     return (
       <div className="relative w-full h-screen bg-gradient-to-b from-netflix-gray to-netflix-black flex items-center justify-center pt-16">
-        <div className="animate-pulse text-gray-600">Loading...</div>
+        <div className="text-center">
+          <div className="animate-spin w-12 h-12 border-4 border-gray-600 border-t-red-600 rounded-full mx-auto mb-4"></div>
+          <div className="animate-pulse text-gray-400">Loading featured movie...</div>
+        </div>
       </div>
     );
   }
